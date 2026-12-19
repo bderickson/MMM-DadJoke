@@ -4,7 +4,7 @@ A [MagicMirror²](https://magicmirror.builders) module that shows a dad joke fro
 
 ![MMM-DadJoke on a kitchen dashboard](screenshot.png)
 
-## Install
+## Installation
 
 ```bash
 cd ~/MagicMirror/modules
@@ -12,6 +12,13 @@ git clone https://github.com/bderickson/MMM-DadJoke.git
 ```
 
 There's no `npm install` step. The module has no dependencies, and the GroanDeck API is free and needs no key.
+
+## Update
+
+```bash
+cd ~/MagicMirror/modules/MMM-DadJoke
+git pull
+```
 
 ## Configure
 
@@ -24,7 +31,7 @@ Add it to the `modules` array in `config/config.js`:
 	config: {
 		maxLength: 60
 	}
-}
+},
 ```
 
 | Option | Default | Description |
@@ -59,6 +66,7 @@ Override any of these in `config/custom.css`:
 - **Every screen shows the same joke.** The module's server side owns the current joke, so opening your mirror in another browser shows the same one instead of swapping the joke on the wall.
 - **It retries after a minute if the first fetch fails.** This is common right after boot, when the network isn't up yet.
 - **If GroanDeck is down, the last joke stays up** rather than an error.
+- **It pauses while hidden.** If another module (MMM-pages, for example) hides it, it stops asking for jokes until it's shown again.
 - Requests time out after 10 seconds.
 
 ## Development
@@ -74,6 +82,8 @@ Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Credits
 
 Jokes come from [GroanDeck](https://groandeck.com), which has a free public API. Go give them a visit.
+
+The free tier allows 30 requests a minute with no key. With the default settings a mirror makes one request an hour, or up to `maxAttempts` (5) when `maxLength` is set, so you're nowhere near the limit.
 
 ## License
 
