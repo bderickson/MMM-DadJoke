@@ -1,0 +1,25 @@
+{
+  "name": "mmm-dadjoke",
+  "version": "1.0.0",
+  "description": "MagicMirror² module that shows a dad joke from GroanDeck, refreshed on an interval.",
+  "main": "MMM-DadJoke.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "magicmirror",
+    "magicmirror2",
+    "magicmirror-module",
+    "dad-jokes",
+    "jokes"
+  ],
+  "author": "Brian Derickson",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bderickson/MMM-DadJoke.git"
+  }
+}

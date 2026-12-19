@@ -1,0 +1,21 @@
+.dad-joke {
+	max-width: 800px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.dad-joke .setup {
+	font-size: 1.2em;
+	margin-bottom: 0.4em;
+}
+
+.dad-joke .punchline {
+	font-size: 1.35em;
+	font-weight: bold;
+}
+
+.dad-joke .tags {
+	margin-top: 0.5em;
+	font-size: var(--font-size-xsmall);
+	color: var(--color-text-dimmed);
+}
