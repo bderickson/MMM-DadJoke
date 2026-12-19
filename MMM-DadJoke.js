@@ -21,9 +21,28 @@ Module.register("MMM-DadJoke", {
 		this.joke = null;
 		this.failed = false;
 		this.retryTimer = null;
+		this.refreshTimer = null;
+		this.startTimer();
+	},
 
+	// MagicMirror calls suspend() when the module is hidden (e.g. by MMM-pages) and
+	// resume() when it's shown again. No point fetching jokes nobody can see.
+	suspend() {
+		clearInterval(this.refreshTimer);
+		clearTimeout(this.retryTimer);
+		this.refreshTimer = null;
+		this.retryTimer = null;
+	},
+
+	resume() {
+		if (!this.refreshTimer) {
+			this.startTimer(); // the helper answers from its cache unless a new joke is due
+		}
+	},
+
+	startTimer() {
 		this.requestJoke();
-		setInterval(() => this.requestJoke(), this.config.updateInterval);
+		this.refreshTimer = setInterval(() => this.requestJoke(), this.config.updateInterval);
 	},
 
 	getStyles() {
@@ -52,7 +71,9 @@ Module.register("MMM-DadJoke", {
 			// Usually the network isn't up yet (e.g. right after boot). Try again soon
 			// rather than waiting a full interval.
 			clearTimeout(this.retryTimer);
-			this.retryTimer = setTimeout(() => this.requestJoke(), this.retryDelay);
+			if (this.refreshTimer) { // not while hidden; resume() asks again
+				this.retryTimer = setTimeout(() => this.requestJoke(), this.retryDelay);
+			}
 			if (!this.joke && !this.failed) {
 				this.failed = true;
 				this.updateDom();
