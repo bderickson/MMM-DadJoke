@@ -69,6 +69,8 @@ npm test
 
 Tests use Node's built-in test runner (`node --test`), so there's nothing to install. You'll need Node 22 or newer.
 
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits
 
 Jokes come from [GroanDeck](https://groandeck.com), which has a free public API. Go give them a visit.
