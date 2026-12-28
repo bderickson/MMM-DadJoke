@@ -20,7 +20,7 @@ cd ~/MagicMirror/modules/MMM-DadJoke
 git pull
 ```
 
-## Configure
+## Configuration
 
 Add it to the `modules` array in `config/config.js`:
 
@@ -75,7 +75,16 @@ Override any of these in `config/custom.css`:
 npm test
 ```
 
-Tests use Node's built-in test runner (`node --test`), so there's nothing to install. You'll need Node 22 or newer.
+Tests use Node's built-in test runner (`node --test`), so there's nothing to install. You'll need Node 22 or newer (22.13+ for linting).
+
+Linting uses ESLint, which does need an install:
+
+```bash
+npm install
+npm run lint
+```
+
+`npm run lint:fix` fixes what it can automatically.
 
 Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
